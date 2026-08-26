@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Best Sister 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-bg:#fff0f5;
+    --pink-primary:#ffc1d3;
+    --pink-deep:#ff6f91;
+    --pink-accent:#c9184a;
+    --gold:#e6b450;
+    --cream:#fffaf6;
+    --text:#7a1f3d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    height:100%;
+    font-family:'Quicksand',sans-serif;
+    background:linear-gradient(160deg,var(--pink-bg),#ffe3ec 60%,#ffd6e6);
+    color:var(--text);
+    overflow:hidden;
+  }
+  .app{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+  }
+  .slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(30px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .slide.active{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+  }
+
+  /* floating hearts background */
+  .hearts span{
+    position:absolute;
+    bottom:-10%;
+    font-size:20px;
+    opacity:.55;
+    animation:floatUp linear infinite;
+    color:var(--pink-deep);
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg); opacity:0;}
+    10%{opacity:.6;}
+    100%{transform:translateY(-120vh) rotate(360deg); opacity:0;}
+  }
+
+  h1.title{
+    font-family:'Dancing Script',cursive;
+    font-size:2.6rem;
+    color:var(--pink-accent);
+    margin-bottom:10px;
+    text-shadow:0 2px 8px rgba(255,111,145,.3);
+  }
+  p.sub{
+    max-width:480px;
+    font-size:1rem;
+    margin-bottom:26px;
+    color:#8a3554;
+  }
+
+  /* SLIDE 1 - question */
+  .teddy{
+    font-size:70px;
+    margin-bottom:6px;
+    animation:wiggle 2.4s ease-in-out infinite;
+  }
+  @keyframes wiggle{
+    0%,100%{transform:rotate(-4deg);}
+    50%{transform:rotate(4deg);}
+  }
+  .teddy-msg{
+    background:#fff;
+    border:2px dashed var(--pink-deep);
+    border-radius:16px;
+    padding:8px 14px;
+    font-size:.9rem;
+    color:var(--pink-accent);
+    margin-bottom:22px;
+    display:none;
+  }
+  .btn-row{
+    position:relative;
+    display:flex;
+    gap:30px;
+    height:70px;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    max-width:340px;
+  }
+  .btn{
+    border:none;
+    padding:14px 30px;
+    border-radius:40px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(201,24,74,.25);
+    transition:transform .2s ease;
+  }
+  .btn:active{transform:scale(.94);}
+  .btn-yes{
+    background:linear-gradient(135deg,var(--pink-deep),var(--pink-accent));
+    color:#fff;
+  }
+  .btn-no{
+    background:#fff;
+    color:var(--pink-accent);
+    border:2px solid var(--pink-deep);
+    position:absolute;
+  }
+
+  /* SLIDE 2 - moving photos */
+  .photo-track-wrap{
+    width:100%;
+    max-width:600px;
+    overflow:hidden;
+    border-radius:18px;
+    position:relative;
+    margin-bottom:18px;
+    background:#fff;
+    padding:14px 0;
+    box-shadow:0 8px 24px rgba(255,111,145,.25);
+  }
+  .photo-track{
+    display:flex;
+    gap:16px;
+    width:max-content;
+    animation:scrollPhotos 18s linear infinite;
+  }
+  .photo-track img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    border:4px solid var(--pink-primary);
+    flex-shrink:0;
+  }
+  @keyframes scrollPhotos{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+  .flowers{
+    font-size:1.6rem;
+    letter-spacing:10px;
+    margin-bottom:22px;
+    opacity:.85;
+  }
+
+  /* SLIDE 3 - password */
+  .lock{
+    font-size:60px;
+    margin-bottom:10px;
+  }
+  input#pw{
+    padding:12px 18px;
+    border-radius:30px;
+    border:2px solid var(--pink-deep);
+    font-family:'Quicksand',sans-serif;
+    font-size:1rem;
+    text-align:center;
+    outline:none;
+    margin-bottom:14px;
+    width:240px;
+    background:#fff;
+  }
+  .error-msg{
+    color:var(--pink-accent);
+    font-size:.85rem;
+    margin-bottom:10px;
+    min-height:18px;
+  }
+  .shake{animation:shake .4s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-8px);}
+    75%{transform:translateX(8px);}
+  }
+
+  /* SLIDE 4 - certificate */
+  .certificate{
+    background:var(--cream);
+    border:6px double var(--gold);
+    border-radius:14px;
+    padding:32px 26px;
+    max-width:480px;
+    width:100%;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+  }
+  .cert-eyebrow{
+    letter-spacing:3px;
+    font-size:.75rem;
+    color:var(--gold);
+    font-weight:700;
+    text-transform:uppercase;
+  }
+  .cert-title{
+    font-family:'Dancing Script',cursive;
+    font-size:2.2rem;
+    color:var(--pink-accent);
+    margin:6px 0 14px;
+  }
+  .cert-name{
+    font-family:'Dancing Script',cursive;
+    font-size:1.8rem;
+    color:var(--text);
+    margin:10px 0;
+  }
+  .cert-body{
+    font-size:.92rem;
+    line-height:1.5;
+    color:#6b2a42;
+    margin-bottom:16px;
+  }
+  .cert-seal{
+    font-size:2rem;
+  }
+  .music-btn{
+    margin-top:18px;
+    background:#fff;
+    border:2px solid var(--pink-deep);
+    color:var(--pink-accent);
+    padding:8px 18px;
+    border-radius:30px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  .next-btn{
+    background:linear-gradient(135deg,var(--pink-deep),var(--pink-accent));
+    color:#fff;
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:.95rem;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(201,24,74,.25);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .teddy, .photo-track, .hearts span{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="app">
+
+  <!-- SLIDE 1 -->
+  <section class="slide active" id="slide1">
+    <div class="teddy">🧸</div>
+    <div class="teddy-msg" id="teddyMsg">please click yes na 🥺💗</div>
+    <h1 class="title">Happy Raksha Bandhan!</h1>
+    <p class="sub">Before I tie your rakhi... one important question, my dear sister —<br><b>Will you be my tangi forever?</b></p>
+    <div class="btn-row" id="btnRow">
+      <button class="btn btn-yes" onclick="playSong(); goTo(2)">Yes 💖</button>
+      <button class="btn btn-no" id="noBtn">No</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" id="slide2">
+    <h1 class="title">Our Little Moments</h1>
+    <div class="photo-track-wrap">
+      <div class="photo-track">
+        <img src="photo1.jpg" alt="memory">
+        <img src="photo2.jpg" alt="memory">
+        <img src="photo3.jpg" alt="memory">
+        <img src="photo4.jpg" alt="memory">
+        <img src="photo1.jpg" alt="memory">
+        <img src="photo2.jpg" alt="memory">
+        <img src="photo3.jpg" alt="memory">
+        <img src="photo4.jpg" alt="memory">
+      </div>
+    </div>
+    <div class="flowers">🌸🎀🌸🎀🌸🎀🌸</div>
+    <button class="next-btn" onclick="goTo(3)">Next →</button>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" id="slide3">
+    <div class="lock">🔒</div>
+    <h1 class="title">A Little Secret</h1>
+    <p class="sub">Enter the password to unlock your surprise</p>
+    <input type="password" id="pw" placeholder="Password">
+    <div class="error-msg" id="pwError"></div>
+    <button class="next-btn" onclick="checkPassword()">Unlock 💗</button>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" id="slide4">
+    <div class="certificate">
+      <div class="cert-eyebrow">This certificate is proudly presented to</div>
+      <div class="cert-name">Jhansi <span style="font-size:1rem; color:var(--pink-deep);">(alias Darshini)</span></div>
+      <div class="cert-title">Best Sister Certificate</div>
+      <div class="cert-body">
+        For endless love, laughter, and support — today I promise you a lifetime of care, happiness, and someone to always stand by your side, no matter what. Happy Raksha Bandhan, my forever tangi! 💗
+      </div>
+      <div class="cert-seal">🎗️🧵🎗️</div>
+    </div>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">⏸ Pause our song</button>
+  </section>
+
+</div>
+
+<audio id="bgSong" src="song.mp3" loop></audio>
+
+<script>
+  // slide navigation
+  function goTo(n){
+    document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+    document.getElementById('slide'+n).classList.add('active');
+  }
+
+  // dodging No button
+  const noBtn = document.getElementById('noBtn');
+  const btnRow = document.getElementById('btnRow');
+  const teddyMsg = document.getElementById('teddyMsg');
+  let dodged = false;
+
+  function dodge(){
+    teddyMsg.style.display = 'block';
+    const rowRect = btnRow.getBoundingClientRect();
+    const maxX = rowRect.width - noBtn.offsetWidth;
+    const maxY = rowRect.height - noBtn.offsetHeight;
+    const randX = Math.random() * maxX;
+    const randY = (Math.random() * maxY) - (maxY/2);
+    noBtn.style.left = randX + 'px';
+    noBtn.style.top = randY + 'px';
+    dodged = true;
+  }
+  noBtn.addEventListener('mouseover', dodge);
+  noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); dodge(); });
+  noBtn.addEventListener('click', function(e){ e.preventDefault(); dodge(); });
+
+  // password check
+  function checkPassword(){
+    const val = document.getElementById('pw').value.trim();
+    const err = document.getElementById('pwError');
+    if(val === 'jhansi118'){
+      goTo(4);
+    } else {
+      err.textContent = 'Oops, wrong password. Try again 💗';
+      err.parentElement.classList.add('shake');
+      setTimeout(()=>err.parentElement.classList.remove('shake'), 400);
+    }
+  }
+  document.getElementById('pw').addEventListener('keyup', function(e){
+    if(e.key === 'Enter') checkPassword();
+  });
+
+  // music: start playing the moment she says Yes (real click = browsers allow it)
+  const bgSong = document.getElementById('bgSong');
+  function playSong(){
+    bgSong.volume = 0.8;
+    bgSong.play().catch(()=>{
+      // if the browser still blocks it, it will start on the music button tap instead
+    });
+  }
+  function toggleMusic(){
+    const btn = document.getElementById('musicBtn');
+    if(bgSong.paused){
+      bgSong.play().catch(()=>{});
+    } else {
+      bgSong.pause();
+    }
+  }
+  bgSong.addEventListener('play', ()=>{
+    document.getElementById('musicBtn').textContent = '⏸ Pause our song';
+  });
+  bgSong.addEventListener('pause', ()=>{
+    document.getElementById('musicBtn').textContent = '▶ Play our song';
+  });
+
+  // floating hearts background
+  const heartsContainer = document.getElementById('hearts');
+  const heartEmojis = ['💗','💕','🎀','🌸'];
+  for(let i=0;i<18;i++){
+    const span = document.createElement('span');
+    span.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    span.style.left = Math.random()*100 + 'vw';
+    span.style.animationDuration = (8 + Math.random()*10) + 's';
+    span.style.animationDelay = (Math.random()*10) + 's';
+    span.style.fontSize = (14 + Math.random()*18) + 'px';
+    heartsContainer.appendChild(span);
+  }
+</script>
+
+</body>
+</html>
